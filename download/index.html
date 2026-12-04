@@ -15,6 +15,11 @@
         p {
             color: white;
         }
+        a {
+            color: aqua;
+            font-family: Yameno, sans-serif;
+            text-decoration: none;
+        }
         .h {
             font-size: 50px;
             font-family: Yameno, sans-serif;
@@ -22,7 +27,7 @@
         .sh {
             font-size: 15px;
             font-family: sans-serif;
-            padding-top: -20px;
+            margin-top: -20px;
         }
         .t {
             font-size: 25px;
@@ -36,12 +41,68 @@
             background-image: linear-gradient(rgb(39, 13, 33), rgb(78, 0, 78));
             margin: 0;
         }
+        /* some glowy blob shit below (this marks the seperation between logical and blob) */
+        .bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+            animation: float 20s ease-in-out infinite alternate;
+        }
+        .b1 { width: 420px; height: 420px; background: rgb(170, 0, 170); top: -120px; left: -100px; }
+        .b2 { width: 360px; height: 360px; background: rgb(90, 20, 200);  bottom: -100px; right: -80px;
+            animation-duration: 24s; animation-direction: alternate-reverse; }
+        .b3 { width: 300px; height: 300px; background: rgb(255, 60, 180); top: 40%; left: 45%;
+            animation-duration: 28s; }
+
+        @keyframes float {
+            50%  { transform: translate(80px, -60px) scale(1.15); }
+            100% { transform: translate(-60px, 90px) scale(0.9); }
+        }
+
+        .glow {
+            position: absolute;
+            left: var(--x, -999px);
+            top: var(--y, -999px);
+            width: 320px;
+            height: 320px;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 130, 255, 0.45), transparent 70%);
+            pointer-events: none;
+            transition: left 0.2s ease-out, top 0.2s ease-out;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .blob { animation: none; }
+        }
     </style>
+    <script>
+        // more glow scripts
+    const glow = document.querySelector('.glow');
+    document.addEventListener('pointermove', e => {
+        glow.style.setProperty('--x', e.clientX + 'px');
+        glow.style.setProperty('--y', e.clientY + 'px');
+    });
+</script>
 </head>
 <body>
     <p class="h">Boron Shortcut Downloads</p>
     <p class="sh">Boron is a series of shortcuts hand-made by me (using no AI) to facilitate the use of iOS, and to do some nerdy stuff :></p>
     <p class="t"><a href="files/wavDJ.shortcut">wavDJ</a> - Custom DJ that replaces Apple Music's Stations. (For people who use Apple Music and want a feature like Spotify DJ.)</p>
     <p class="t">COMING SOON: Boron - Full shortcut including features like video downloading, and a full shortcut installer.</p>
+    <!-- It's ugly I know, but here are the weird ass blobs that make my website a tiny bit prettier TvT -->
+    <div class="bg">
+        <span class="blob b1"></span>
+        <span class="blob b2"></span>
+        <span class="blob b3"></span>
+        <span class="glow"></span>
+    </div>
 </body>
 </html>
